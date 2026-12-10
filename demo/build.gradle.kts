@@ -10,8 +10,12 @@ plugins {
 kotlin {
     android {
         namespace = "com.seanproctor.onvifcamera.demo"
-        minSdk = 23
-        compileSdk = 37
+        minSdk = 24
+        compileSdk {
+            version = release(37) {
+                minorApiLevel  = 1
+            }
+        }
     }
     jvm()
     // The iOS app (iosDemo/) links this as a static framework; Xcode builds it through

@@ -38,7 +38,7 @@ allprojects {
                 licenses {
                     license {
                         name.set("MIT")
-                        url.set("https://github.com/sproctor/ONVIFCameraAndroid/blob/master/LICENSE")
+                        url.set("https://github.com/sproctor/ONVIF-Camera-Kotlin/blob/main/LICENSE")
                     }
                 }
                 developers {
@@ -49,7 +49,7 @@ allprojects {
                     }
                 }
                 scm {
-                    url.set("https://github.com/sproctor/ONVIF-Camera-Kotlin/tree/master")
+                    url.set("https://github.com/sproctor/ONVIF-Camera-Kotlin/tree/main")
                 }
             }
         }

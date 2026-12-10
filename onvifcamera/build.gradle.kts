@@ -10,8 +10,12 @@ version = "3.0.0-alpha02"
 
 kotlin {
     android {
-        minSdk = 23
-        compileSdk = 37
+        minSdk = 24
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
         namespace = "com.seanproctor.onvifcamera"
         // Without this the commonTest suite runs on the JVM target only.
         withHostTest { }
