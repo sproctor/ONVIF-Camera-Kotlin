@@ -53,7 +53,8 @@ kotlin {
                 implementation(libs.xmlutil.serialization)
                 implementation(libs.xmlutil.serialutil)
 
-                implementation(libs.ktor.client.core)
+                // api: requestDevice, isReachableEndpoint and getHostname take a Ktor HttpClient.
+                api(libs.ktor.client.core)
                 implementation(libs.ktor.client.auth)
                 implementation(libs.ktor.client.logging)
                 // A curated engine per platform (OkHttp on the JVM and Android), so consumers
@@ -66,6 +67,7 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
                 implementation(libs.kotlinx.coroutines.test)
+                implementation(libs.ktor.client.mock)
             }
         }
     }

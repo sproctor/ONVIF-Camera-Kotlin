@@ -63,8 +63,8 @@ final class com.seanproctor.onvifcamera/OnvifDevice : kotlin/AutoCloseable { // 
     final suspend fun getStreamURI(com.seanproctor.onvifcamera/MediaProfile): kotlin/String // com.seanproctor.onvifcamera/OnvifDevice.getStreamURI|getStreamURI(com.seanproctor.onvifcamera.MediaProfile){}[0]
 
     final object Companion { // com.seanproctor.onvifcamera/OnvifDevice.Companion|null[0]
-        final suspend fun getHostname(kotlin/String, com.seanproctor.onvifcamera/OnvifLogger? = ...): kotlin/String? // com.seanproctor.onvifcamera/OnvifDevice.Companion.getHostname|getHostname(kotlin.String;com.seanproctor.onvifcamera.OnvifLogger?){}[0]
-        final suspend fun isReachableEndpoint(kotlin/String, com.seanproctor.onvifcamera/OnvifLogger? = ...): kotlin/Boolean // com.seanproctor.onvifcamera/OnvifDevice.Companion.isReachableEndpoint|isReachableEndpoint(kotlin.String;com.seanproctor.onvifcamera.OnvifLogger?){}[0]
+        final suspend fun getHostname(kotlin/String, com.seanproctor.onvifcamera/OnvifLogger? = ..., io.ktor.client/HttpClient? = ...): kotlin/String? // com.seanproctor.onvifcamera/OnvifDevice.Companion.getHostname|getHostname(kotlin.String;com.seanproctor.onvifcamera.OnvifLogger?;io.ktor.client.HttpClient?){}[0]
+        final suspend fun isReachableEndpoint(kotlin/String, com.seanproctor.onvifcamera/OnvifLogger? = ..., io.ktor.client/HttpClient? = ...): kotlin/Boolean // com.seanproctor.onvifcamera/OnvifDevice.Companion.isReachableEndpoint|isReachableEndpoint(kotlin.String;com.seanproctor.onvifcamera.OnvifLogger?;io.ktor.client.HttpClient?){}[0]
         final suspend fun requestDevice(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., com.seanproctor.onvifcamera/OnvifLogger? = ..., io.ktor.client/HttpClient? = ...): com.seanproctor.onvifcamera/OnvifDevice // com.seanproctor.onvifcamera/OnvifDevice.Companion.requestDevice|requestDevice(kotlin.String;kotlin.String?;kotlin.String?;com.seanproctor.onvifcamera.OnvifLogger?;io.ktor.client.HttpClient?){}[0]
     }
 }

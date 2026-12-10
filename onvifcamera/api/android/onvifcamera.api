@@ -34,10 +34,10 @@ public final class com/seanproctor/onvifcamera/OnvifDevice : java/lang/AutoClose
 }
 
 public final class com/seanproctor/onvifcamera/OnvifDevice$Companion {
-	public final fun getHostname (Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun getHostname$default (Lcom/seanproctor/onvifcamera/OnvifDevice$Companion;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public final fun isReachableEndpoint (Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun isReachableEndpoint$default (Lcom/seanproctor/onvifcamera/OnvifDevice$Companion;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getHostname (Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getHostname$default (Lcom/seanproctor/onvifcamera/OnvifDevice$Companion;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun isReachableEndpoint (Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun isReachableEndpoint$default (Lcom/seanproctor/onvifcamera/OnvifDevice$Companion;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun requestDevice (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun requestDevice$default (Lcom/seanproctor/onvifcamera/OnvifDevice$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/seanproctor/onvifcamera/OnvifLogger;Lio/ktor/client/HttpClient;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
