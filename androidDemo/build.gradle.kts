@@ -32,10 +32,14 @@ kotlin {
 
 android {
     namespace = "com.seanproctor.onvifdemo"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel  = 1
+        }
+    }
     defaultConfig {
         applicationId = "com.seanproctor.onvifdemo"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
