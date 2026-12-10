@@ -204,8 +204,7 @@ public class OnvifDevice internal constructor(
             httpClient: HttpClient? = null,
         ): OnvifDevice {
             val credentials = if (username != null && password != null) Credentials(username, password) else null
-            val client = httpClient?.config { configureFor(credentials, logger) }
-                ?: HttpClient { configureFor(credentials, logger) }
+            val client = clientFor(httpClient, credentials, logger)
             try {
                 val clockOffset = readClockOffset(client, url, logger)
                 val security = credentials?.let {
@@ -226,9 +225,21 @@ public class OnvifDevice internal constructor(
             }
         }
 
-        public suspend fun isReachableEndpoint(url: String, logger: OnvifLogger? = null): Boolean {
+        /**
+         * Whether an ONVIF device service answers at [url]: posts `GetSystemDateAndTime`, which
+         * needs no credentials, and reports whether the reply was a 2xx.
+         *
+         * @param httpClient a client to use instead of one created here, as for [requestDevice].
+         *   It is not modified or closed.
+         * @return false if the request fails with an `IOException` (no route, refused, timed out)
+         */
+        public suspend fun isReachableEndpoint(
+            url: String,
+            logger: OnvifLogger? = null,
+            httpClient: HttpClient? = null,
+        ): Boolean {
             try {
-                HttpClient { configureFor(null, logger) }.use { client ->
+                clientFor(httpClient, credentials = null, logger).use { client ->
                     val response = client.post(url) {
                         contentType(soapContentType)
                         setBody(OnvifCommands.getSystemDateAndTimeCommand)
@@ -240,8 +251,20 @@ public class OnvifDevice internal constructor(
             }
         }
 
-        public suspend fun getHostname(url: String, logger: OnvifLogger? = null): String? {
-            HttpClient { configureFor(null, logger) }.use { client ->
+        /**
+         * The device's hostname, asked for without credentials (`GetHostname` is pre-auth in
+         * the ONVIF Core Specification, though some devices require authentication anyway).
+         *
+         * @param httpClient a client to use instead of one created here, as for [requestDevice].
+         *   It is not modified or closed.
+         * @throws OnvifException if the device rejects the request or answers with something else
+         */
+        public suspend fun getHostname(
+            url: String,
+            logger: OnvifLogger? = null,
+            httpClient: HttpClient? = null,
+        ): String? {
+            clientFor(httpClient, credentials = null, logger).use { client ->
                 val result = client.execute(url, OnvifCommands.getHostnameCommand, credentials = null, clockOffset = null)
                 return parseOnvifGetHostnameResponse(result)
             }
@@ -366,6 +389,15 @@ private fun OnvifFault.toException(clockOffset: Duration?): OnvifException {
 }
 
 /** Digest on challenge; Basic is handled by [sendAuthenticated], only for devices offering nothing else. */
+/**
+ * A client configured for one device: a configuration of [httpClient] if the caller supplied
+ * one, else a new client. Either way the result is the library's to close; closing a
+ * configuration leaves the caller's client and its engine open.
+ */
+private fun clientFor(httpClient: HttpClient?, credentials: Credentials?, logger: OnvifLogger?): HttpClient =
+    httpClient?.config { configureFor(credentials, logger) }
+        ?: HttpClient { configureFor(credentials, logger) }
+
 private fun HttpClientConfig<*>.configureFor(credentials: Credentials?, logger: OnvifLogger?) {
     if (credentials != null) {
         install(Auth) {
