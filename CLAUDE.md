@@ -31,7 +31,7 @@ The repo has two Gradle modules:
 ./gradlew :onvifcamera:iosSimulatorArm64Test   # iOS tests in the simulator (macOS only)
 ./gradlew :onvifcamera:jvmTest --tests "com.seanproctor.onvifcamera.parsers.ParserTest"   # single test class
 ./gradlew :demo:run                      # run the desktop demo app
-./gradlew :demo:installDebug             # install the Android demo on a connected device
+./gradlew :androidDemo:installDebug      # install the Android demo on a connected device
 ./gradlew :onvifcamera:updateLegacyAbi   # regenerate onvifcamera/api/ dumps after a public API change
 ./gradlew :onvifcamera:conformanceTest   # ONVIF client conformance suite; NOT run by build, run it after large changes
 ```
