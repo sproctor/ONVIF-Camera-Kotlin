@@ -13,8 +13,8 @@ The library is written with coroutines: every call to a camera is a `suspend` fu
 discovery is a `Flow`. Android needs API 24 or higher.
 
 The HTTP engine comes with it (Ktor's `ktor-client-engine-defaults`: OkHttp on the JVM and on
-Android, Darwin on iOS), so there is nothing else to add. Add `io.ktor:ktor-client-core` yourself
-only to pass in your own `HttpClient` (see below).
+Android, Darwin on iOS), so there is nothing else to add. Ktor's client API comes with it too,
+for passing in your own `HttpClient` (see below).
 
 ### iOS: Info.plist and entitlement
 
@@ -120,7 +120,8 @@ val device = OnvifDevice.requestDevice(url, "login", "pwd", logger = logger, htt
 
 Two calls need no device handle and send no credentials: `OnvifDevice.isReachableEndpoint(url)`
 says whether an ONVIF device service answers at `url`, and `OnvifDevice.getHostname(url)` asks
-the camera for its hostname, which some cameras answer without authentication.
+the camera for its hostname, which some cameras answer without authentication. Both take the
+same optional `logger` and `httpClient`.
 
 Credentials travel the way the ONVIF Core Specification asks: a WS-Security UsernameToken
 (password digest, fresh nonce, timestamp in the camera's own time, learnt from
