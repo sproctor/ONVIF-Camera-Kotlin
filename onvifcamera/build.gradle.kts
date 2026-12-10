@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.seanproctor"
-version = "3.0.0-alpha02"
+version = "3.0.0-alpha03"
 
 kotlin {
     android {
