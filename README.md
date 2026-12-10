@@ -122,6 +122,18 @@ Every failure the library raises about a device is an `OnvifException`:
 
 Network failures surface as the platform's `IOException`.
 
+## Demo app
+
+The `demo` module is a Compose Multiplatform sample that discovers cameras, connects to one, and
+shows its information, a snapshot and the live stream. It runs on:
+
+- **Desktop:** `./gradlew :demo:run`. Streams play through FFmpeg.
+- **Android:** `./gradlew :androidDemo:installDebug` installs it on a connected device. Streams
+  play through Media3/ExoPlayer.
+- **iOS:** open `iosDemo/iosDemo.xcodeproj` in Xcode on a Mac and run the `iosDemo` scheme.
+  Streams play through VLCKit. See [iosDemo/README.md](iosDemo/README.md) for running on a
+  device and for discovery's multicast entitlement.
+
 ## References
 
 http://www.onvif.org/ver10/device/wsdl/devicemgmt.wsdl
